@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador | HubStudio no computador, tablet e celular</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#050e17;color:#EAF2F8;font-family:Inter,system-ui,sans-serif;padding:32px 4vw 60px}
+  h1{font:700 1.8rem Poppins,sans-serif;text-align:center}
+  p.sub{text-align:center;color:#A9BBCB;margin:8px 0 28px}
+  .bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  button{padding:10px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font:600 .9rem Inter;cursor:pointer}
+  button.on{background:linear-gradient(120deg,#2F6BFF,#19C3AE);color:#04121c;border:0}
+  .row{display:flex;gap:28px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+  .dev{text-align:center}
+  .dev small{display:block;margin-top:14px;color:#A9BBCB;font-size:.85rem}
+  .frame{position:relative;background:#0b1a2a;border:2px solid #1b3550;overflow:hidden;box-shadow:0 40px 80px -30px #000}
+  .frame iframe{border:0;transform-origin:0 0;display:block;background:#07131F}
+  .desk{border-radius:14px 14px 4px 4px;padding-top:26px}
+  .desk::before{content:"";position:absolute;top:9px;left:12px;width:8px;height:8px;border-radius:50%;background:#ff5f57;box-shadow:14px 0 #febc2e,28px 0 #28c840}
+  .tab{border-radius:26px;border-width:10px;border-color:#15293d}
+  .mob{border-radius:36px;border-width:9px;border-color:#15293d}
+</style>
+</head>
+<body>
+<h1>HubStudio em todas as telas</h1>
+<p class="sub">O mesmo site, ao vivo, no computador, no tablet e no celular. Role dentro de cada tela.</p>
+<div class="bar">
+  <button class="on" data-m="all">Todos</button><button data-m="desk">Computador</button><button data-m="tab">Tablet</button><button data-m="mob">Celular</button>
+</div>
+<div class="row" id="row"></div>
+<script>
+const devs=[
+  {k:'desk',cls:'desk',w:1366,h:768,show:620,label:'Computador 1366 × 768'},
+  {k:'tab',cls:'tab',w:820,h:1100,show:330,label:'Tablet 820 × 1100'},
+  {k:'mob',cls:'mob',w:390,h:800,show:215,label:'Celular 390 × 800'}
+];
+const row=document.getElementById('row');
+function build(mode){
+  row.innerHTML='';
+  const avail=Math.min(innerWidth*0.92,1500);
+  devs.filter(d=>mode==='all'||d.k===mode).forEach(d=>{
+    let showW=mode==='all'?d.show:Math.min(d.w,avail,d.k==='desk'?1100:560);
+    if(mode==='all'&&innerWidth<1000)showW=Math.min(d.show,innerWidth*.88);
+    const s=showW/d.w, dev=document.createElement('div');dev.className='dev';
+    dev.innerHTML=`<div class="frame ${d.cls}" style="width:${showW}px;height:${d.h*s}px"><iframe src="index.html" width="${d.w}" height="${d.h}" style="transform:scale(${s})" title="${d.label}"></iframe></div><small>${d.label}</small>`;
+    row.appendChild(dev);
+  });
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');build(b.dataset.m)});
+build('all');let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>build(document.querySelector('button.on').dataset.m),200)});
+</script>
+</body>
+</html>
