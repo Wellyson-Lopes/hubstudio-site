@@ -24,7 +24,7 @@
   /* aparecer ao rolar */
   const io = new IntersectionObserver((es) => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
+  }), { threshold: .05, rootMargin: '0px 0px -30px 0px' });
   $$('.rv').forEach(el => io.observe(el));
 
   /* texto que se escreve sozinho */
