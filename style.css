@@ -336,9 +336,23 @@ footer{padding:50px 0 100px;border-top:1px solid var(--line)}
 @media (hover:none){.pf-hover{position:static;opacity:1;background:none;backdrop-filter:none;padding:16px 0 0;align-items:flex-start;text-align:left;gap:8px}.pf-hover p{font-size:.98rem;color:var(--muted)}}
 @media (max-width:640px){.pf{padding:32px 18px 22px}.pf-laptop{width:74%}.pf-tablet{width:26%;left:0}.pf-phone{width:18%;right:0}}
 
-.pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1180px;margin-inline:auto}
+.pf-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1180px;margin-inline:auto}
 .pf-grid .pf{max-width:none;margin:0;padding:36px 24px 24px}
 .pf-grid .pf-devices{height:clamp(200px,24vw,290px)}
 .pf-grid .pf-info h3{font-size:1.2rem}
 .pf-grid .pf-hover p{font-size:1rem}
 @media (max-width:860px){.pf-grid{grid-template-columns:1fr}.pf-grid .pf-devices{height:clamp(200px,46vw,330px)}}
+
+.pf-grid .pf{flex:0 1 calc(50% - 14px)}
+@media (max-width:860px){.pf-grid .pf{flex-basis:100%}}
+@media (min-width:1000px){
+  .pf-grid{gap:20px}
+  .pf-grid .pf{flex:0 1 calc(33.333% - 14px);padding:28px 18px 20px}
+  .pf-grid .pf-devices{height:200px}
+  .pf-grid .pf-info{margin-top:22px;padding-top:16px;gap:10px}
+  .pf-grid .pf-info h3{font-size:1.05rem;flex-basis:100%;order:-1}
+  .pf-grid .pf-tag{font-size:.72rem;padding:5px 11px}
+  .pf-grid .pf-go{font-size:.9rem;margin-left:auto}
+  .pf-grid .pf-hover{padding:24px}
+  .pf-grid .pf-hover p{font-size:.92rem}
+}
